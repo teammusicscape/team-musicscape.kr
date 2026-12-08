@@ -101,6 +101,7 @@
 /* 모션 줄이기 설정 존중 */
 @media (prefers-reduced-motion: reduce){
   .hero-slides img{animation:none}
+  .hero-slides img:first-child{opacity:1}
 }
 /* ===== Gallery(썸네일 자동 정사각) ===== */
 .thumb{
@@ -190,7 +191,7 @@ img.protect{
 }
 
   </style>
-</head>
+<style>.archive-languages{display:flex;gap:8px;padding:8px 20px}.archive-languages button{background:transparent;color:inherit;border:1px solid currentColor;padding:6px 10px;cursor:pointer}[aria-pressed="true"].lang-btn{font-weight:700;text-decoration:underline}</style></head>
 <body class="antialiased selection:bg-white/20 selection:text-white">
 <body class="bg-black text-white">
   <!-- ✅ 사이트 공통 래퍼 -->
@@ -208,8 +209,8 @@ img.protect{
         <a href="https://www.team-musicscape.kr/" class="font-semibold tracking-wide">Team Musicscape Archive</a>
       </div>
       <div class="flex items-center gap-2">
-        <button id="btnKO" class="px-3 py-1.5 text-sm rounded-md border border-white/15 hover:bg-white/10">KR</button>
-        <button id="btnEN" class="px-3 py-1.5 text-sm rounded-md border border-white/15 hover:bg-white/10">EN</button>
+        <button id="btnKO" data-lang="ko" class="lang-btn px-3 py-1.5 text-sm rounded-md border border-white/15 hover:bg-white/10">KR</button>
+        <button id="btnEN" data-lang="en" class="lang-btn px-3 py-1.5 text-sm rounded-md border border-white/15 hover:bg-white/10">EN</button>
       </div>
     </div>
 
@@ -753,7 +754,7 @@ img.protect{
   </div>
 </div>
 
-</body>
+<script src="/language.js"></script></body>
   <footer class="py-10 border-t border-white/10 text-center text-zinc-400">
     © FISCHERINSEL ARTS · MUSICSCAPE — 그림자의 경계에서
   </footer>
@@ -766,8 +767,8 @@ img.protect{
       { label:"2025 From Here to Everywhere — Incheon", href:"https://www.team-musicscape.kr/projects/2025-incheon/archive/" },
     ];
     const root=document.documentElement;
-    document.getElementById('btnKO').onclick=()=>root.setAttribute('data-lang','ko');
-    document.getElementById('btnEN').onclick=()=>root.setAttribute('data-lang','en');
+
+
     const btnMenu=document.getElementById('btnMenu');
     const menuPanel=document.getElementById('menuPanel');
     const menuList=document.getElementById('menuList');
@@ -1031,5 +1032,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     <script defer src="/_vercel/insights/script.js"></script>
-</body>
+<script src="/language.js"></script></body>
 </html>

@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MUSICSCAPE – At the Edge of Shadow — Seoul SAC 2025 · Archive</title>
+<meta content="Team Musicscape’s At the Edge of Shadow at Seoul Arts Center, 2025: performance archive" name="description"/>
+<link href="https://www.team-musicscape.kr/projects/2025-sac/archive/index-en.html" rel="canonical"/>
+<meta content="https://www.team-musicscape.kr/projects/2025-sac/archive/index-en.html" property="og:url"/>
+<meta content="https://www.team-musicscape.kr/projects/2025-sac/archive/images/poster.jpg?v=20261117-team-credit" property="og:image"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    :root{ --bg:#0b0b0f; --fg:#e9e9ee; --muted:#a7a7b2; --line:#23232c; }
+    html,body{margin:0;background:var(--bg);color:var(--fg);
+      font-family:"Helvetica Neue","Apple SD Gothic Neo",Helvetica,Arial,"Noto Sans KR",ui-sans-serif,system-ui;}
+    a{color:#9ecbff;text-decoration:none} a:hover{text-decoration:underline}
+
+/* 비율 컨테이너: 반응형(가로는 브라우저 폭에 따라 자동 조정, 최대 750px, 세로는 16:9 유지) */
+.media {
+  position: relative;
+  width: 100%;                   /* 브라우저 폭에 따라 자동 조정 */
+  max-width: 750px;              /* 최대 750px까지만 확대 */
+  aspect-ratio: var(--ratio, 16/9); /* 세로는 16:9 비율 유지 */
+  background: #000;
+  overflow: hidden;
+  border-radius: 16px;
+  margin: 0 auto;                /* 가운데 정렬 */
+}
+
+.media > iframe,
+.media > img,
+.media > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+
+    /* 햄버거 메뉴 애니메이션 */
+    .menu-enter{animation:fadeIn .15s ease-out}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+    /* 곡별 유튜브 지연 로더 */
+    .yt-lazy{position:relative;width:100%;height:0;padding-top:56.25%;background:#000;cursor:pointer;border-radius:12px;overflow:hidden}
+    .yt-lazy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.92)}
+    .yt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+    .yt-play::before{content:"";width:72px;height:72px;border-radius:999px;background:rgba(0,0,0,.5);box-shadow:0 0 0 2px rgba(255,255,255,.25) inset}
+    .yt-play::after{content:"";position:absolute;margin-left:6px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+
+    /* 좌측 리스트 active 표시 */
+    .tp-active{ring:2px; --tw-ring-color: rgba(255,255,255,.5); background:rgba(255,255,255,.05)}
+    /* HERO: 9장 교차 디졸브(3s 간격) */
+.hero{position:relative;min-height:92vh;display:flex;align-items:end}
+.hero-slides{position:absolute;inset:0;overflow:hidden}
+.hero-slides img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain;   /* ✅ 전체 이미지가 보이게 */
+  background:#000;      /* 레터박스 여백을 자연스럽게(검은 배경) */
+  opacity:0; animation:heroFade 50s ease-in-out infinite;
+}
+/* 9장 지연 시간: 0s, 4s, 8s ... 32s */
+.hero-slides img:nth-child(1){animation-delay:0s}
+.hero-slides img:nth-child(2){animation-delay:3s}
+.hero-slides img:nth-child(3){animation-delay:6s}
+.hero-slides img:nth-child(4){animation-delay:9s}
+.hero-slides img:nth-child(5){animation-delay:12s}
+.hero-slides img:nth-child(6){animation-delay:15s}
+.hero-slides img:nth-child(7){animation-delay:18s}
+.hero-slides img:nth-child(8){animation-delay:21s}
+.hero-slides img:nth-child(9){animation-delay:24s}
+.hero-slides img:nth-child(10){animation-delay:27s}
+.hero-slides img:nth-child(11){animation-delay:30s}
+
+
+
+.hero-wrap{
+  max-width:750px;   /* ✅ Featured/Full과 동일한 최대폭 */
+  margin:0 auto;
+  padding:0 1rem;
+}
+.hero-box{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;   /* ✅ 가로폭 변화에 맞춰 세로 자동 조절(16:9) */
+  border-radius:16px; overflow:hidden; background:#000;
+}
+
+
+/* 한 장당: 0.5s 페이드인 → 3.5s 유지 → 0.5s 페이드아웃 (총 4s 창) */
+@keyframes heroFade{
+  0%{opacity:0}
+  10%{opacity:1}      /* 0.5s / 36s */
+  75%{opacity:1}     /* 4s  / 36s */
+  90%{opacity:0}       /* 4.5s/ 36s (겹침 페이드아웃) */
+  100%{opacity:0}
+}
+
+/* 모션 줄이기 설정 존중 */
+@media (prefers-reduced-motion: reduce){
+  .hero-slides img{animation:none}
+  .hero-slides img:first-child{opacity:1}
+}
+/* ===== Gallery(썸네일 자동 정사각) ===== */
+.thumb{
+  width:100%; aspect-ratio:1/1; object-fit:cover;
+  border-radius:12px; border:1px solid var(--line); background:#0b0b0f;
+  transition:transform .15s ease;
+}
+.thumb:hover{transform:scale(1.01)}
+.gl-row{margin-top:0.75rem; display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
+@media(min-width:640px){ .gl-row{grid-template-columns:repeat(3,1fr);} }
+@media(min-width:1024px){ .gl-row{grid-template-columns:repeat(5,1fr);} }
+/* ===== Lightbox ===== */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:60}
+.lightbox.open{display:flex}
+.lightbox img{max-width:95vw;max-height:90vh;border-radius:10px}
+.lightbox button{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:8px 10px}
+/* 모바일 전용 카드형 트랙 리스트 */
+#tracks-mobile{display:none}
+@media (max-width:1023px){           /* lg 미만 = 모바일/태블릿 */
+
+}
+.thumb[data-full*="seamountain_03"] {
+  object-fit: contain;   /* 세로 사진 비율 유지 */
+  background-color: #000; /* 검은 배경으로 여백 메우기 */
+}
+/* EXIF 회전 정보 존중 (지원 브라우저에서 자동 보정) */
+img { image-orientation: from-image; }
+
+/* seamountain_03만 예외 처리: 세로 유지(썸네일/라이트박스 모두) */
+.thumb[src*="seamountain_03"], .lightbox img[src*="seamountain_03"]{
+  object-fit: contain;
+  background:#000;
+  transform: rotate(-90deg); /* 필요 시 보정 (원본이 가로로 저장된 경우) */
+}
+.artist-photo {
+  width: 25%;            /* ✅ 가로폭을 현재의 1/4 크기로 */
+  max-width: 180px;      /* 혹시 너무 커지는 걸 방지 */
+  height: auto;          /* 세로 비율 자동 유지 */
+  border-radius: 12px;   /* 둥근 모서리 유지 */
+  object-fit: cover;     /* 이미지 잘림 없이 보기 좋게 */
+  margin-right: 1.5rem;  /* 오른쪽 여백 */
+  float: left;           /* 텍스트 옆으로 배치 */
+}
+/* 아이콘+텍스트 정렬용 */
+.pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid rgba(255,255,255,.15); border-radius:9999px; line-height:1;}
+.pill svg{width:18px; height:18px; display:block; flex-shrink:0; vertical-align:middle;}
+.pill .icon{display:block; width:18px; height:18px; line-height:18px; text-align:center; flex-shrink:0;}
+/* Creative Team: 역할과 이름을 한 줄에 고정 */
+.team-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.team-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.02);
+  padding: 10px 14px;
+}
+.team-role {
+  color: rgba(255,255,255,0.85);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.team-name {
+  color: rgba(255,255,255,0.85);
+  text-align: right;
+  flex: 1;
+}
+/* 저장 억제 */
+img.protect{
+  -webkit-user-drag:none; user-select:none; -webkit-touch-callout:none;
+}
+/* 썸네일 위 투명 레이어로 롱프레스 방지(모바일) */
+.protect-wrap{position:relative}
+.protect-wrap .no-save{position:absolute; inset:0;}
+/* 모바일에서 한 줄 유지 + 살짝 축소 */
+@media (max-width: 640px){
+  .title-fhte{
+    white-space: nowrap;
+    font-size: clamp(18px, 6.4vw, 22px); /* 화면에 맞춰 부드럽게 줄임 */
+    letter-spacing: .01em;               /* 자간 살짝 조정 */
+  }
+}
+
+  </style>
+<style>.archive-languages{display:flex;gap:8px;padding:8px 20px}.archive-languages button{background:transparent;color:inherit;border:1px solid currentColor;padding:6px 10px;cursor:pointer}[aria-pressed="true"].lang-btn{font-weight:700;text-decoration:underline}</style></head>
+<body class="antialiased selection:bg-white/20 selection:text-white">
+<body class="bg-black text-white">
+<!-- ✅ 사이트 공통 래퍼 -->
+<main class="site-wrap mx-auto w-full px-0 lg:px-8 max-w-[1200px]">
+<!-- 상단 네비 + 햄버거 + 언어토글 -->
+<header class="fixed top-0 inset-x-0 z-50 bg-black/60 backdrop-blur border-b border-white/10">
+<div class="mx-auto max-w-6xl px-4 h-14 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button aria-label="Open menu" class="p-2 rounded-md hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/30" id="btnMenu">
+<svg class="text-white" fill="none" height="22" viewbox="0 0 24 24" width="22">
+<path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</button>
+<a class="font-semibold tracking-wide" href="/index-en.html">Team Musicscape Archive</a>
+</div>
+<div class="flex items-center gap-2">
+<button class="lang-btn px-3 py-1.5 text-sm rounded-md border border-white/15 hover:bg-white/10" data-lang="ko" id="btnKO">KR</button>
+<button class="lang-btn px-3 py-1.5 text-sm rounded-md border border-white/15 hover:bg-white/10" data-lang="en" id="btnEN">EN</button>
+</div>
+</div>
+<!-- 드롭다운 메뉴(추가가능) -->
+<div class="hidden absolute left-2 top-14 w-[340px] bg-[#121218] border border-white/10 rounded-xl p-2 menu-enter" id="menuPanel">
+<div class="flex flex-col" id="menuList"></div>
+<div class="border-t border-white/10 my-2"></div>
+<a class="block text-center bg-white text-black rounded-lg px-4 py-2 font-medium hover:bg-zinc-200" href="/index-en.html">
+        Team Musicscape Homepage
+      </a>
+</div>
+</header>
+<!-- HERO (사진11장 슬라이드) -->
+<section class="pt-14">
+<div class="hero">
+<div class="hero-slides">
+<img alt="Hero 1" src="./images/hero_1.webp"/>
+<img alt="Hero 2" src="./images/hero_2.webp"/>
+<img alt="Hero 3" src="./images/hero_3.webp"/>
+<img alt="Hero 4" src="./images/hero_4.webp"/>
+<img alt="Hero 5" src="./images/hero_5.webp"/>
+<img alt="Hero 6" src="./images/hero_6.webp"/>
+<img alt="Hero 7" src="./images/hero_7.webp"/>
+<img alt="Hero 8" src="./images/hero_8.webp"/>
+<img alt="Hero 9" src="./images/hero_9.webp"/>
+<img alt="Hero 10" src="./images/hero_10.webp"/>
+<img alt="Hero 11" src="./images/hero_11.webp"/>
+</div>
+</div>
+</section>
+<!-- 제목 블록: 사진 아래로 분리 -->
+<section class="py-10">
+<div class="mx-auto max-w-6xl px-4">
+<h1 class="leading-[3.5] tracking-tight" style="font-family:'Helvetica Neue',Helvetica,Arial,'Noto Sans KR',ui-sans-serif;">
+<span class="block text-2xl sm:text-4xl md:text-5xl font-[650]">MUSICSCAPE</span>
+<span class="block mt-2 text-2xl sm:text-4xl md:text-5xl font-[650]">At the Edge of Shadow</span>
+<span class="block mt-2 text-3xl sm:text-5xl md:text-6xl font-[750] title-fhte">
+          At the Edge of Shadow
+        </span>
+</h1>
+<p class="mt-4 text-zinc-300 text-base sm:text-lg">Jayu Small Theater, Seoul Arts Center · 29–30 November 2025</p>
+<div class="mt-6 flex items-center gap-3">
+<a class="inline-flex items-center rounded-2xl px-5 py-3 bg-white text-black font-medium hover:bg-zinc-200" href="#full">
+          Watch Full Performance
+        </a>
+</div>
+</div>
+</section>
+<!-- Featured Highlight -->
+<section class="relative py-12 border-t border-white/10" id="featured">
+<div class="mx-auto max-w-5xl px-4">
+<h2 class="text-2xl sm:text-3xl font-semibold">Featured Highlight</h2>
+<div class="mt-5 border border-white/10 rounded-2xl overflow-hidden">
+<div class="media" style="--ratio:16/9">
+<iframe allowfullscreen="" src="https://www.youtube.com/embed/ZdKrfz6AgCs?rel=0&amp;modestbranding=1" title="Highlight"></iframe>
+</div>
+</div>
+</div>
+</section>
+<!-- Full Performance -->
+<section class="relative py-12 border-t border-white/10" id="full">
+<div class="mx-auto max-w-5xl px-4">
+<h2 class="text-2xl sm:text-3xl font-semibold">Full Performance</h2>
+<div class="mt-5 border border-white/10 rounded-2xl overflow-hidden">
+<div class="media" style="--ratio:16/9">
+<iframe allowfullscreen="" src="https://www.youtube.com/embed/NeyAqpQOCK8?rel=0&amp;modestbranding=1" title="Full Performance"></iframe>
+</div>
+</div>
+</div>
+</section>
+<!-- ========= 여기부터 원래 페이지 섹션(곡/설명) ========= -->
+<section class="py-20 border-top border-white/10" id="tracks-program">
+<div class="mx-auto max-w-6xl px-4">
+<h2 class="text-2xl sm:text-3xl font-semibold mb-6">Tracks · Program</h2>
+<p class="mt-2 text-zinc-400">(Individual performance videos will be added later)</p>
+<div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left list -->
+<aside class="space-y-2 lg:col-span-1">
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-forest">
+<img alt="Forest" class="w-20 h-12 object-cover rounded-md" src="./images/forest_01.webp"/><span class="text-sm font-medium">Forest</span>
+</button>
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-seamountain">
+<img alt="Sea, Mountain" class="w-20 h-12 object-cover rounded-md" src="./images/seamountain_01.webp"/><span class="text-sm font-medium">Sea, Mountain</span>
+</button>
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-seo">
+<img alt="Calligraphy" class="w-20 h-12 object-cover rounded-md" src="./images/seo_01.webp"/><span class="text-sm font-medium">Calligraphy</span>
+</button>
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-road">
+<img alt="The Way" class="w-20 h-12 object-cover rounded-md" src="./images/road_01.webp"/><span class="text-sm font-medium">The Way</span>
+</button>
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-seokpungsoo">
+<img alt="Stone, Wind, Water" class="w-20 h-12 object-cover rounded-md" src="./images/seokpungsoo_01.webp"/><span class="text-sm font-medium">Stone, Wind, Water</span>
+</button>
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-dawn">
+<img alt="DAWN" class="w-20 h-12 object-cover rounded-md" src="./images/dawn_01.webp"/><span class="text-sm font-medium">DAWN</span>
+</button>
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-space">
+<img alt="Space 1, 2, 3" class="w-20 h-12 object-cover rounded-md" src="./images/space_01.webp"/><span class="text-sm font-medium">Space 1, 2, 3</span>
+</button>
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-whoamai">
+<img alt="Who am A.I." class="w-20 h-12 object-cover rounded-md" src="./images/whoamai_01.webp"/><span class="text-sm font-medium">Who am A.I.</span>
+</button>
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-shadow">
+<img alt="At the Edge of Shadow" class="w-20 h-12 object-cover rounded-md" src="./images/shadow_01.webp"/><span class="text-sm font-medium">At the Edge of Shadow</span>
+</button>
+<button class="tp-item w-full flex items-center gap-3 p-2 rounded-xl border border-white/10 hover:bg-white/5" data-panel="panel-bluehour">
+<img alt="Blue Hour" class="w-20 h-12 object-cover rounded-md" src="./images/bluehour_01.webp"/><span class="text-sm font-medium">Blue Hour</span>
+</button>
+</aside>
+<!-- Right: panels (설명 본문) -->
+<div class="lg:col-span-2" id="track-detail">
+<!-- 숲 -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-forest">
+<h3 class="text-xl font-semibold">Forest</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">Whenever I enter a forest, each tree seems vividly present, quietly holding its place. Light and wind passing through pine and Korean pine, and the scent of their needles, clear the mind. This piece reflects the lives of people who steadfastly keep their place through the image of a forest. First presented for solo guitar in 2022, it is performed here as a duet with violin.</div>
+</article>
+<!-- 바다, 산 -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-seamountain">
+<h3 class="text-xl font-semibold">Sea, Mountain</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">A mountain path alternates between ascent and descent, stillness and difficulty. Passing through deep shade into light, we see our own lives reflected in the landscape. Mountain translates that journey into music: the guitar follows the slopes toward the light at the summit, expressing achievement and hope after life’s turns. Sea follows the recurring rhythm of waves. Each returns to the same shore, yet brings a different shade of comfort. Watched for a long time, the waves seem to repeat a single quiet truth. Their coming and going consoles those enduring life. Both belong to Musicscape, a series translating landscapes encountered in travel and daily life into music, reflecting on the time held in nature and on human lives.</div>
+</article>
+<!-- 서(書) -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-seo">
+<h3 class="text-xl font-semibold">Calligraphy</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">This piece begins with the breath, brushwork, and spirit of calligraphy. Its sections change yet continue without interruption, like successive brushstrokes; instrumental techniques translate shades of ink and the energy of a line into music. In Choi composed Calligraphy while participating in an exhibition on Choi Chi-won at the Seoul Calligraphy Art Museum, Seoul Arts Center. Artists from several disciplines researched Choi Chi-won’s life and thought, visited related sites, and created their own works. The piece honors Korean calligraphy and Choi Chi-won’s life and spirit. Choi was particularly moved by the scholars’ practice of settling their breath and mind before writing. The music expresses that discipline and his wish to share the depth of traditional culture.</div>
+</article>
+<!-- 가던 길 -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-road">
+<h3 class="text-xl font-semibold">The Way</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">The Way draws on the landscapes and people a traveler meets, and the moment of leaving again. Its journey leads from Gyeonggi to Jeongseon, Taebaek, and Samcheok, becoming a metaphor for life itself. Encounters and partings, joy and sorrow cross along the road. Melodies in the menari mode carry regional feelings, giving the journey the depth of a life’s course. Piri and guitar bring different worlds into conversation, meeting and diverging as tradition encounters the present. Familiar yet unfamiliar, their melodies invite listeners to reflect on their own journeys and find quiet comfort and understanding.</div>
+</article>
+<!-- 석풍수 -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-seokpungsoo">
+<h3 class="text-xl font-semibold">Stone, Wind, Water</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">This piece grew from an encounter with Itami Jun (Yoo Dong-ryong)’s Stone, Wind, Water architecture on Jeju. Choi was struck by its expression of heaven, earth, and humanity, and by the island’s wind, stone, and water within the buildings. The work translates the architecture’s philosophy and the physical experience of its spaces into music. The guitar evokes these elements in a lyrical landscape, joining nature and humanity with the architect’s and composer’s care for people. Written from a close understanding of classical guitar, its techniques bring Jeju’s landscape, architecture, and human thought into contact.</div>
+</article>
+<!-- DAWN -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-dawn">
+<h3 class="text-xl font-semibold">DAWN</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">Dawn depicts the first light gradually displacing darkness and coloring a space. Rhythm and melody emerge from a long stillness, suggesting the beginning of a day and an awakening of the mind. A quiet, steady energy carries the music, expressing the strength to rise again in the early light.</div>
+</article>
+<!-- 공간 1,2,3 -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-space">
+<h3 class="text-xl font-semibold">Space 1, 2, 3</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">Space refers to an inner place where feeling breathes and thought rests, rather than a physical location. Begun in 2016, the series is newly arranged here for guitar, violin, and cello. The first movement explores possibilities of motion in a free flow; the second deepens through inward recovery and expanding emotion. The third closes with change and growth. Together, their contrasting feelings form an emotional landscape. Subtle timbres and resonant silences awaken a quiet space within us.</div>
+</article>
+<!-- Who am A.I. -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-whoamai">
+<h3 class="text-xl font-semibold">Who am A.I.</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">Who am I? Who am A.I.? This piece emerged at the boundary where humans and artificial intelligence reflect one another. Spatial sound and electronic textures blur reality and the virtual, while the instruments retain human imperfection and warmth. As technology increasingly resembles us, the music asks what remains of being human, exploring the confusion of identity in an age when people and technology have become each other’s mirrors.</div>
+</article>
+<!-- 그림자의 경계에서 -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-shadow">
+<h3 class="text-xl font-semibold">At the Edge of Shadow</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">We stand somewhere along the meeting point of light and darkness. Amid anxiety and inner conflict, the music searches for balance and meaning. Growing rhythms and resonance evoke the will to move through great waves and toward the light again. This piece offers encouragement to those making their way through an uncertain age.</div>
+</article>
+<!-- Blue Hour -->
+<article class="tp-panel hidden border border-white/10 rounded-2xl p-4" id="panel-bluehour">
+<h3 class="text-xl font-semibold">Blue Hour</h3>
+<div class="mt-4 text-zinc-300 leading-relaxed">After sunset, before full darkness, the world briefly turns blue. As its colors linger and disappear, music follows the last breath of light. A reflective song for looking back on the day with gratitude and calm.</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 border-t border-white/10" id="poster-gallery">
+<div class="mx-auto max-w-6xl px-4">
+<h2 class="text-2xl sm:text-3xl font-semibold">Poster &amp; Performance Images</h2>
+<!-- Poster & Promo (한 그리드로) -->
+<div class="mt-6">
+<h3 class="text-lg font-medium text-zinc-200">Poster &amp; Promo</h3>
+<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Poster 카드 -->
+<a class="block border border-white/10 rounded-2xl overflow-hidden hover:border-white/30" href="./images/poster.jpg" target="_blank">
+<img alt="Poster" class="w-full h-96 object-cover" src="./images/poster.jpg"/>
+</a>
+<!-- Promo Video 카드 (섬네일 클릭 → 큰 화면 모달 재생) -->
+<div class="border border-white/10 rounded-2xl overflow-hidden hover:border-white/30">
+<!-- 썸네일 영역 -->
+<div class="media relative cursor-pointer" onclick="openPromoVideo()" style="--ratio:16/9;">
+<img alt="Promo Video Thumbnail" class="w-full h-full object-cover" src="./images/promo_thumb.webp"/>
+<!-- 재생 아이콘 오버레이 -->
+<div class="absolute inset-0 flex items-center justify-center bg-black/30">
+<div class="w-16 h-16 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+<span class="ml-1 text-2xl text-black">▶</span>
+</div>
+</div>
+</div>
+<!-- 카드 텍스트 영역 -->
+<div class="p-4">
+<h4 class="text-lg font-semibold">Promo Video</h4>
+<p class="mt-2 text-zinc-300 text-sm">Official trailer</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- Performance Images per Track -->
+<div class="mt-10 space-y-10" id="perfGallery"><!-- JS로 렌더링 --></div>
+<p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+</p>
+
+</section>
+<!-- Artists -->
+<section class="bg-black py-16 border-t border-white/10" id="artists">
+<div class="container mx-auto px-6">
+<h2 class="text-4xl sm:text-5xl font-semibold mb-8">Artists</h2>
+<div class="artist-card card p-5 mb-8">
+<img alt="In Choi" class="artist-photo" src="images/artist_inchoi.jpg"/>
+<div>
+<h3 class="text-2xl font-semibold mb-1">In Choi<span class="soft text-base">Composer, Guitarist</span></h3>
+<div class="mt-2 flex flex-wrap items-center gap-2">
+<a class="pill" href="https://instagram.com/inchoiguitar" target="_blank">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="igColor1" x1="0" x2="24" y1="24" y2="0">
+<stop stop-color="#F58529"></stop><stop offset="0.5" stop-color="#DD2A7B"></stop><stop offset="1" stop-color="#8134AF"></stop>
+</lineargradient>
+</defs>
+<rect fill="url(#igColor1)" height="20" rx="5" width="20" x="2" y="2"></rect>
+<circle cx="12" cy="12" fill="none" r="5" stroke="#fff" stroke-width="2"></circle>
+<circle cx="17.5" cy="6.5" fill="#fff" r="1.3"></circle>
+</svg>
+<span>@inchoiguitar</span>
+</a>
+<a class="pill" href="https://www.inchoi.kr/" target="_blank">
+<span class="icon">🌐</span>
+<span>inchoi.kr</span>
+</a>
+<a class="pill" href="https://youtube.com/@inchoi2014" target="_blank">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<rect fill="#FF0000" height="16" rx="3" width="20" x="2" y="4"></rect>
+<polygon fill="#fff" points="10,8 16,12 10,16"></polygon>
+</svg>
+<span>@inchoi2014</span>
+</a>
+</div>
+<div class="muted leading-8 text-[15px] mt-4">Guitarist and composer In Choi first gained attention through competition awards in Korea. After graduating from Seoul National University, he earned a master’s degree at the Lemmensinstituut in Belgium and completed the Konzertexamen at the Hochschule für Musik und Theater Rostock in Germany with the highest marks. He has performed widely as a soloist and chamber musician, especially in Germany, and appeared with the Seoul National University string ensemble, Wonju Philharmonic, Bucheon Sinfonietta, and Incheon Philharmonic. His work includes recitals, radio appearances, television soundtrack composition and performance, and leadership of Fiesta Guitar Ensemble, Imagine Guitar Quartet, and Duo Capriccioso. He has also performed as a guest with Sejong Soloists and the Seoul Philharmonic. His repertoire and thoughtful, expressive playing have been well received in Europe and Korea. He continues to compose and perform guitar and chamber works on contemporary themes, expanding musical expression through imagery, interactive graphics, and projection mapping.</div>
+</div>
+</div>
+<div class="artist-card card p-5 mb-8">
+<img alt="Hyunsoo Yoo" class="artist-photo" src="images/artist_yhs.jpg"/>
+<div>
+<h3 class="text-2xl font-semibold mb-1">Hyunsoo Yoo<span class="soft text-base">Piri</span></h3>
+<div class="mt-2 flex flex-wrap items-center gap-2">
+<a class="pill" href="https://instagram.com/piri.hyunsoo_you" target="_blank">
+<svg aria-hidden="true" class="inline-block -mt-px" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="igColor2" x1="0" x2="24" y1="24" y2="0">
+<stop stop-color="#F58529"></stop>
+<stop offset="0.5" stop-color="#DD2A7B"></stop>
+<stop offset="1" stop-color="#8134AF"></stop>
+</lineargradient>
+</defs>
+<rect fill="url(#igColor2)" height="20" rx="5" width="20" x="2" y="2"></rect>
+<circle cx="12" cy="12" fill="none" r="5" stroke="#fff" stroke-width="2"></circle>
+<circle cx="17.5" cy="6.5" fill="#fff" r="1.3"></circle>
+</svg>
+<span>@piri.hyunsoo_you</span>
+</a>
+<a class="pill" href="https://youtube.com/@피리유현수_PIRI_HYUNSOO" target="_blank">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<rect fill="#FF0000" height="16" rx="3" width="20" x="2" y="4"></rect>
+<polygon fill="#fff" points="10,8 16,12 10,16"></polygon>
+</svg>
+<span>@피리유현수_PIRI_HYUNSOO</span>
+</a>
+</div>
+<div class="muted leading-8 text-[15px] mt-4">Hyunsoo Yoo graduated from the National Gugak High School and completed bachelor’s, master’s, and doctoral studies at Seoul National University. A certified practitioner of Piri Jeongak and Daechwita and a trainee in Jongmyo Jeryeak, he carries traditional music into contemporary performance. Since the 68th Chosun Ilbo New Artists Concert, he has performed at major Korean venues and by invitation in Austria, Hungary, Germany, Cameroon, and Japan. At the time of this performance, he was an adjunct professor in Korean music at the University of Suwon.</div>
+</div>
+</div>
+<div class="artist-card card p-5 mb-8">
+<img alt="Jaerin Park" class="artist-photo" src="images/artist_jrpark.jpg"/>
+<div>
+<h3 class="text-2xl font-semibold mb-1">Jaerin Park<span class="soft text-base">Violin</span></h3>
+<div class="mt-2 flex flex-wrap items-center gap-2">
+<a class="pill" href="https://instagram.com/jaelin.violin" target="_blank">
+<svg aria-hidden="true" class="inline-block -mt-px" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="igColor3" x1="0" x2="24" y1="24" y2="0">
+<stop stop-color="#F58529"></stop>
+<stop offset="0.5" stop-color="#DD2A7B"></stop>
+<stop offset="1" stop-color="#8134AF"></stop>
+</lineargradient>
+</defs>
+<rect fill="url(#igColor3)" height="20" rx="5" width="20" x="2" y="2"></rect>
+<circle cx="12" cy="12" fill="none" r="5" stroke="#fff" stroke-width="2"></circle>
+<circle cx="17.5" cy="6.5" fill="#fff" r="1.3"></circle>
+</svg>
+<span>@jaelin.violin</span>
+</a>
+</div>
+<div class="muted leading-8 text-[15px] mt-4">Jaerin Park graduated from Yewon School, Seoul Arts High School, and Yonsei University, then completed professional performance and master’s studies in solo and chamber music in Cologne, Germany. She has won awards in the Hankook Ilbo, Strad, and Sungjung competitions, among others, and performed as a soloist with orchestras including the Prime Philharmonic at major venues such as Seoul Arts Center. Her activities include concertmaster positions with Seoul Neo Philharmonic, Ansan Philharmonic, and Leeum Chamber Orchestra, and leadership of Lin Trio and Road Ensemble. Her teaching has included Sangmyung University, Soongsil University, and Gyeonggi Arts High School.</div>
+</div>
+</div>
+<div class="artist-card card p-5 mb-8">
+<img alt="Kiheung Park" class="artist-photo" src="images/artist_keeheung.jpg"/>
+<div>
+<h3 class="text-2xl font-semibold mb-1">Kiheung Park<span class="soft text-base">Cello</span></h3>
+<div class="mt-2 flex flex-wrap items-center gap-2">
+<a class="pill" href="https://instagram.com/vc_keeheung" target="_blank">
+<svg aria-hidden="true" class="inline-block -mt-px" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="igColor3" x1="0" x2="24" y1="24" y2="0">
+<stop stop-color="#F58529"></stop>
+<stop offset="0.5" stop-color="#DD2A7B"></stop>
+<stop offset="1" stop-color="#8134AF"></stop>
+</lineargradient>
+</defs>
+<rect fill="url(#igColor3)" height="20" rx="5" width="20" x="2" y="2"></rect>
+<circle cx="12" cy="12" fill="none" r="5" stroke="#fff" stroke-width="2"></circle>
+<circle cx="17.5" cy="6.5" fill="#fff" r="1.3"></circle>
+</svg>
+<span>@vc_keeheung</span>
+</a>
+</div>
+<div class="muted leading-8 text-[15px] mt-4">Cellist Kiheung Park graduated from the Moscow Tchaikovsky school for gifted musicians and the Gnessin institute in Moscow with top honors. He won first prize in cello at the Slavic International Competition and worked with the Moscow Philharmonic as a non-permanent member. His activities have included guest appearances with the Seongnam, Wonju, and Incheon philharmonic orchestras and teaching at a music school in Beijing. An artist with China’s SSR Music Entertainment, he performs in Korea and abroad.</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-black py-16 border-t border-white/10" id="team">
+<div class="container mx-auto px-6">
+<h2 class="text-4xl sm:text-5xl font-semibold mt-16 mb-8">Creative Team</h2>
+<div class="team-grid">
+<div class="team-row"><div class="team-role">Composition · Direction · Music direction</div><div class="team-name">In Choi</div></div>
+<div class="team-row"><div class="team-role">Sound design · Sound direction</div><div class="team-name">Suyong Lee</div></div>
+<div class="team-row"><div class="team-role">Visual design · Visual direction</div><div class="team-name">Root Lee</div></div>
+<div class="team-row"><div class="team-role">Lighting design · Lighting direction</div><div class="team-name">Yewon Choi</div></div>
+<div class="team-row"><div class="team-role">Stage management</div><div class="team-name">Jaekyung Shin · Dalha</div></div>
+<div class="team-row"><div class="team-role">Assistant direction</div><div class="team-name">Miri Lee</div></div>
+<div class="team-row"><div class="team-role">Video filming · Production</div><div class="team-name">DAN · Youngkwang Choi, Eunyoung Lee</div></div>
+<div class="team-row"><div class="team-role">Production · Publicity</div><div class="team-name">Fischerinsel Arts</div></div>
+</div>
+</div>
+</section>
+<!-- 보도(기사) 아카이브: 제목·출처·날짜 한 줄 (비워두고 나중에 추가) -->
+<section class="py-14 border-t border-white/10" id="press">
+<div class="mx-auto max-w-6xl px-4">
+<h2 class="text-2xl sm:text-3xl font-semibold">Press &amp; Media</h2>
+<ul class="mt-6 space-y-2" id="pressList">
+<li class="border border-white/10 rounded-lg px-3 py-2 text-sm text-zinc-300">
+<a class="hover:underline" href="https://v.daum.net/v/20251114171447706" target="_blank">“In Choi presents Musicscape – At the Edge of Shadow at Seoul Arts Center on 29–30 November” — Money Today, 14 November 2025</a>
+</li>
+<li class="border border-white/10 rounded-lg px-3 py-2 text-sm text-zinc-300">
+<a class="hover:underline" href="https://www.knewstv.kr/news/articleView.html?idxno=7641" target="_blank">“Guitarist In Choi to present new work Musicscape – At the Edge of Shadow at Seoul Arts Center next year” — Knewstv, 13 November 2025</a>
+</li>
+<li class="border border-white/10 rounded-lg px-3 py-2 text-sm text-zinc-300">
+<a class="hover:underline" href="https://www.newswire.co.kr/newsRead.php?no=1022976" target="_blank">“A musical journey beyond darkness toward light: MUSICSCAPE – At the Edge of Shadow” — Newswire, 13 November 2025</a>
+</li>
+<li class="border border-white/10 rounded-lg px-3 py-2 text-sm text-zinc-300">
+<a class="hover:underline" href="https://www.artinsight.co.kr/news/view.php?no=78687" target="_blank">“Music moving toward light in uncertain times” — ArtInsight, November 2025</a>
+</li>
+<li class="border border-white/10 rounded-lg px-3 py-2 text-sm text-zinc-300">
+<a class="hover:underline" href="https://www.artinsight.co.kr/news/view.php?no=78757" target="_blank">“Sound and imagery deepen musical immersion” — ArtInsight, November 2025</a>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<!-- Promo Video 모달 -->
+<div class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50" id="promoModal">
+<div class="w-full max-w-4xl mx-4">
+<div class="relative pb-[56.25%] bg-black rounded-2xl overflow-hidden shadow-xl">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="absolute inset-0 w-full h-full" id="promoFrame" src="" title="Promo Video — FROM HERE TO EVERYWHERE"></iframe>
+</div>
+<button class="mt-4 mx-auto block px-4 py-2 rounded-full bg-white/90 text-black text-sm font-medium hover:bg-white" onclick="closePromoVideo()" type="button">✕ Close</button>
+</div>
+</div>
+<script src="/language.js"></script></body>
+<footer class="py-10 border-t border-white/10 text-center text-zinc-400">© FISCHERINSEL ARTS · MUSICSCAPE — At the Edge of Shadow</footer>
+<!-- ===== Scripts ===== -->
+<script>
+    /* 메뉴 항목(추가 가능) */
+    const MENU_ITEMS = [
+      { label:"2025 At the Edge of Shadow — Seoul SAC", href:"/projects/2025-sac/archive/index-en.html" },
+      { label:"2025 From Here to Everywhere — Incheon", href:"/projects/2025-incheon/archive/index-en.html" },
+    ];
+    const root=document.documentElement;
+
+
+    const btnMenu=document.getElementById('btnMenu');
+    const menuPanel=document.getElementById('menuPanel');
+    const menuList=document.getElementById('menuList');
+    MENU_ITEMS.forEach(i=>{
+      const a=document.createElement('a');
+      a.className="px-3 py-2 rounded-md hover:bg-white/5";
+      a.href=i.href; a.target="_blank"; a.textContent=i.label;
+      menuList.appendChild(a);
+    });
+    btnMenu.addEventListener('click',()=>menuPanel.classList.toggle('hidden'));
+    document.addEventListener('click',e=>{ if(!menuPanel.contains(e.target) && !btnMenu.contains(e.target)) menuPanel.classList.add('hidden'); });
+
+    /* 곡 탭 전환 */
+    (function(){
+      const items=document.querySelectorAll('.tp-item');
+      const panels=document.querySelectorAll('.tp-panel');
+      const show=id=>{
+        panels.forEach(p=>p.classList.add('hidden'));
+        const t=document.getElementById(id); if(t) t.classList.remove('hidden');
+        items.forEach(b=>b.classList.remove('tp-active'));
+        const active=[...items].find(b=>b.dataset.panel===id);
+        if(active) active.classList.add('tp-active');
+      };
+      items.forEach((b)=>b.addEventListener('click',()=>show(b.dataset.panel)));
+      if(items[0]) show(items[0].dataset.panel);
+    })();
+
+    /* 유튜브 lazy loader(곡별) — 영상 업로드 후 VIDEO_ID_* 교체 */
+    (function(){
+      const makeFrame=id=>{
+        const f=document.createElement('iframe');
+        f.title='YouTube video'; f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        f.allowFullscreen=true; f.frameBorder='0';
+        f.src=`https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+        f.style.position='absolute'; f.style.inset='0'; f.style.width='100%'; f.style.height='100%';
+        return f;
+      };
+      document.querySelectorAll('.yt-lazy').forEach(box=>{
+        box.addEventListener('click',()=>{
+          const id=box.getAttribute('data-yt'); if(!id || id.startsWith('VIDEO_ID_')) return;
+          if(box.dataset.loaded) return;
+          box.dataset.loaded='true'; box.innerHTML='';
+          box.appendChild(makeFrame(id));
+        });
+        box.setAttribute('tabindex','0');
+        box.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); box.click(); }});
+      });
+    })();
+  </script>
+<script>
+// 우클릭/드래그 저장 억제
+document.addEventListener('contextmenu', e=>{
+  if(e.target.tagName==='IMG' && e.target.classList.contains('protect')) e.preventDefault();
+});
+document.addEventListener('dragstart', e=>{
+  if(e.target.tagName==='IMG' && e.target.classList.contains('protect')) e.preventDefault();
+});
+
+// 직접 파일 열림 금지: a[data-lightbox]는 라이트박스만 열리도록
+document.querySelectorAll('a[data-lightbox]').forEach(a=>{
+  a.removeAttribute('download'); // 혹시 붙어있다면 제거
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const href = a.getAttribute('href');
+    // ↑ 여기에 기존 라이트박스 오픈 함수 호출
+    // 예: openLightbox(href);
+  });
+});
+</script>
+<script>
+  /* ===== Performance Images Gallery =====
+     - 트랙ID와 파일 규칙으로 자동 렌더링
+     - 파일 위치: archive/images/gallery/<id>/<id>_01.webp … _05.webp
+     - 확장자 변경 필요 시 IMG_EXT = "jpg" 로 수정
+  */
+  const IMG_EXT = "webp";
+  const TRACK_IDS = [
+    {id:"forest", title:"Forest"},
+    {id:"seamountain", title:"Sea, Mountain"},
+    {id:"seo", title:"Calligraphy"},
+    {id:"road", title:"The Way"},
+    {id:"seokpungsoo", title:"Stone, Wind, Water"},
+    {id:"dawn", title:"DAWN"},
+    {id:"space", title:"Space 1, 2, 3"},
+    {id:"whoamai", title:"Who am A.I."},
+    {id:"shadow", title:"At the Edge of Shadow"},
+    {id:"bluehour", title:"Blue Hour (Encore)"},
+  ];
+  const perfWrap = document.getElementById('perfGallery');
+
+  function renderGallery(){
+    if(!perfWrap) return;
+    perfWrap.innerHTML = "";
+    TRACK_IDS.forEach(tr=>{
+      const section = document.createElement('section');
+      section.innerHTML = `
+        <h3 class="text-lg font-medium text-zinc-200">${tr.title}</h3>
+        <div class="gl-row">
+          ${[1,2,3,4,5,6,7,8,9,10].map(n=>{
+            const num = String(n).padStart(2,'0');
+            const full = `./images/${tr.id}_${num}.${IMG_EXT}`;
+            return `<img class="thumb" src="${full}" alt="${tr.title} ${num}" data-full="${full}" />`;
+          }).join("")}
+        </div>`;
+      perfWrap.appendChild(section);
+    });
+  }
+  renderGallery();
+</script>
+<script>
+  // 라이트박스 DOM 만들기
+  const lb = document.createElement('div');
+  lb.className = "lightbox";
+  lb.innerHTML = `<button aria-label="Close">닫기</button><img alt="full">`;
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector('img');
+  const lbBtn = lb.querySelector('button');
+  lbBtn.onclick = ()=> lb.classList.remove('open');
+  lb.addEventListener('click', (e)=>{ if(e.target===lb) lb.classList.remove('open'); });
+
+  // 썸네일 클릭 핸들러
+  document.addEventListener('click', (e)=>{
+    const t = e.target;
+    if(t instanceof HTMLImageElement && t.classList.contains('thumb')){
+      lbImg.src = t.dataset.full;
+      lb.classList.add('open');
+    }
+  });
+</script>
+<script>
+/* 모바일 카드형 생성: 기존 패널(설명) 내용을 재사용해서
+   각 섬네일 아래에 설명을 붙인 카드로 렌더링 */
+(function(){
+  const wrap = document.getElementById('tracks-mobile');
+  if(!wrap) return;
+
+  // 트랙 목록: 기존에 쓰던 것과 동일하게 맞춰줘
+  const TRACKS = [
+    {id:"forest", title:"Forest"},
+    {id:"seamountain", title:"Sea, Mountain"},
+    {id:"seo", title:"Calligraphy"},
+    {id:"road", title:"The Way"},
+    {id:"seokpungsoo", title:"Stone, Wind, Water"},
+    {id:"dawn", title:"DAWN"},
+    {id:"space", title:"Space 1, 2, 3"},
+    {id:"whoamai", title:"Who am A.I."},
+    {id:"shadow", title:"At the Edge of Shadow"},
+    {id:"bluehour", title:"Blue Hour"}
+  ];
+
+  // 각 패널의 본문 HTML을 읽어 카드로 구성
+  const cards = TRACKS.map(tr=>{
+    const panel = document.getElementById(`panel-${tr.id}`);
+    if(!panel) return ''; // 패널이 없으면 건너뜀
+    const bodyHTML = panel.querySelector('.mt-4') ? panel.querySelector('.mt-4').outerHTML : '';
+    const thumb = `./images/${tr.id}_01.webp`;  // 갤러리 1번 사진을 섬네일로
+    return `
+      <article class="border border-white/10 rounded-2xl overflow-hidden">
+        <img src="${thumb}" alt="${tr.title}" class="w-full aspect-[16/9] object-cover">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold">${tr.title}</h3>
+          ${bodyHTML || ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  wrap.innerHTML = cards;
+})();
+
+    document.addEventListener('error', e => {
+  if (e.target.tagName === 'IMG' && e.target.classList.contains('thumb')) {
+    e.target.remove();  // 깨진 이미지 자동 제거
+  }
+}, true);
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const trackButtons = document.querySelectorAll("#tracks-program aside .tp-item");
+  const detailPanel  = document.getElementById("track-detail");
+
+  function renderMobileDescriptions() {
+    if (window.innerWidth < 1024) {
+      trackButtons.forEach(btn => {
+        const panelId = btn.dataset.panel;                 // ✅ data-panel 사용
+        const panel   = document.getElementById(panelId);  // ex) "panel-forest"
+        if (!panel) return;
+
+        // 이미 붙어있으면 스킵
+        if (btn.nextElementSibling && btn.nextElementSibling.classList.contains("mobile-desc")) return;
+
+        const div = document.createElement("div");
+        div.className = "mobile-desc border border-white/10 rounded-xl p-3 mt-2 text-sm text-zinc-300 leading-relaxed";
+        div.innerHTML = panel.innerHTML; // 패널 본문 복사
+        btn.insertAdjacentElement("afterend", div);
+      });
+
+      // 모바일에서는 오른쪽 큰 패널 숨김
+      if (detailPanel) detailPanel.style.display = "none";
+    } else {
+      // 데스크톱 복원
+      document.querySelectorAll(".mobile-desc").forEach(e => e.remove());
+      if (detailPanel) detailPanel.style.display = "block";
+    }
+  }
+
+  renderMobileDescriptions();
+  window.addEventListener("resize", () => {
+    clearTimeout(window._rT);
+    window._rT = setTimeout(renderMobileDescriptions, 150);
+  });
+});
+</script>
+<script>
+  // 홍보영상 YouTube ID (주소: https://youtu.be/0gAJl29lYyI)
+  const PROMO_YT_ID = '0gAJl29lYyI';
+
+  // 썸네일 클릭 → 모달 열기 + 자동재생
+  function openPromoVideo() {
+    const modal = document.getElementById('promoModal');
+    const frame = document.getElementById('promoFrame');
+    if (!modal || !frame) return;
+
+    const embedUrl =
+      `https://www.youtube.com/embed/${PROMO_YT_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+
+    frame.src = embedUrl;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  // 모달 닫기 + 재생 중지
+  function closePromoVideo() {
+    const modal = document.getElementById('promoModal');
+    const frame = document.getElementById('promoFrame');
+    if (!modal || !frame) return;
+
+    frame.src = ''; // src 비워서 재생 완전히 멈추기
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  // 검은 배경 클릭해도 닫히게
+  document.addEventListener('click', (event) => {
+    const modal = document.getElementById('promoModal');
+    if (!modal) return;
+    if (event.target === modal) {
+      closePromoVideo();
+    }
+  });
+
+  // ESC 키로 닫기
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closePromoVideo();
+    }
+  });
+</script>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<script src="/language.js"></script></body>
+</html>
